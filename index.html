@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文大师 Studio v6 — Học Tiếng Trung Hiện Đại</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #f0f4ff;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --primary-soft: #ffe4e6;
+      --secondary: #0d9488;
+      --secondary-soft: #ccfbf1;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    .hanzi { font-family: 'Noto Sans SC', sans-serif; }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 55%, #f97316 100%);
+      color: #fff;
+      padding: 24px 16px 32px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.22);
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 1.6rem; font-weight: 900;
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.92; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-pill strong { display: block; font-size: 1.2rem; font-weight: 800; }
+    .stat-pill span { font-size: 0.75rem; opacity: 0.9; }
+
+    /* Audio Control Bar */
+    .audio-bar {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-top: -18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    select, input[type="text"] {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus { border-color: var(--primary); background: #fff; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 0 8px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-soft { background: var(--surface-soft); color: #1e40af; }
+    .btn-ghost { background: #f1f5f9; color: var(--text); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+
+    /* Filter Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary-soft); color: var(--primary); border-color: #fecdd3; }
+
+    /* Flashcard 3D */
+    .flashcard-wrap {
+      perspective: 1000px;
+      margin: 12px 0 16px;
+    }
+    .flashcard {
+      background: linear-gradient(145deg, #ffffff, #fff1f2);
+      border: 2px solid #fecdd3;
+      border-radius: 22px;
+      padding: 32px 20px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .flashcard:hover { box-shadow: 0 12px 28px rgba(225, 29, 72, 0.12); }
+    .fc-badge {
+      position: absolute; top: 14px; left: 16px;
+      background: var(--primary); color: #fff;
+      font-size: 0.72rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .fc-status {
+      position: absolute; top: 14px; right: 16px;
+      font-size: 0.78rem; font-weight: 700; color: var(--secondary);
+    }
+    .fc-hanzi { font-size: 3.4rem; font-weight: 900; color: var(--text); line-height: 1.2; }
+    .fc-pinyin { font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-top: 8px; }
+    .fc-meaning { font-size: 1.05rem; font-weight: 600; color: #334155; margin-top: 6px; }
+    .fc-example {
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px dashed #fda4af;
+      font-size: 0.9rem; color: #475569;
+      max-width: 520px;
+    }
+    .hidden-side { display: none; }
+
+    /* Vocab Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .vocab-item {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s;
+    }
+    .vocab-item.learned { border-color: #99f6e4; background: #f0fdfa; }
+    .vocab-head { display: flex; justify-content: space-between; align-items: flex-start; }
+    .vocab-hanzi { font-size: 1.65rem; font-weight: 800; color: var(--text); }
+    .vocab-pinyin { font-size: 0.88rem; font-weight: 700; color: var(--primary); }
+    .vocab-meaning { font-size: 0.9rem; color: #334155; font-weight: 500; }
+
+    /* Dialogue Bubbles */
+    .dialogue-box { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .bubble {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      background: #fff;
+      transition: all 0.2s;
+    }
+    .bubble.role-b { background: #f8fafc; border-left: 4px solid var(--secondary); }
+    .bubble.role-a { border-left: 4px solid var(--primary); }
+    .bubble.speaking {
+      border-color: var(--primary);
+      background: #fff1f2;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.12);
+    }
+    .bubble-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-size: 0.78rem; font-weight: 800; color: var(--text-muted);
+    }
+    .bubble-zh { font-size: 1.22rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+    .bubble-py { font-size: 0.9rem; color: var(--primary); font-weight: 600; margin-top: 4px; }
+    .bubble-vi { font-size: 0.88rem; color: #475569; margin-top: 4px; }
+    .hide-text .bubble-zh, .hide-text .bubble-py { filter: blur(6px); user-select: none; }
+
+    /* Game Grid */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .match-card {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .match-card.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .match-card.matched { border-color: var(--secondary); background: var(--secondary-soft); opacity: 0.55; pointer-events: none; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 999; display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-icon hanzi">中</div>
+          <div>
+            <h1>中文大师 Studio v6</h1>
+            <p>Âm thanh thuần Trung chuẩn bản xứ • Luyện HSK 1–5 thông minh</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-soft" onclick="exportProgress()">💾 Xuất JSON</button>
+          <label class="btn btn-soft" style="cursor:pointer;">
+            📂 Nhập JSON
+            <input type="file" accept=".json" style="display:none" onchange="importProgress(event)">
+          </label>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <strong id="statLearned">0 / 0</strong>
+          <span>Từ đã thuộc</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statPoints">0</strong>
+          <span>Điểm tích lũy</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statDialogues">0 / 0</strong>
+          <span>Hội thoại hoàn thành</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Thanh điều khiển giọng đọc chuẩn -->
+    <div class="audio-bar">
+      <div class="audio-controls">
+        <span style="font-size:0.82rem; font-weight:800; color:var(--primary);">🔊 Giọng đọc:</span>
+        <select id="voiceSelect" title="Chọn giọng đọc tiếng Trung"></select>
+        <select id="rateSelect" title="Tốc độ đọc">
+          <option value="0.72">0.72x (Chậm rõ)</option>
+          <option value="0.88" selected>0.88x (Vừa phải)</option>
+          <option value="1.02">1.02x (Tự nhiên)</option>
+        </select>
+      </div>
+      <button class="btn btn-danger" onclick="stopAudio()">⏹️ Dừng đọc</button>
+    </div>
+
+    <!-- Menu Tab thông minh -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-vocab', this)">🃏 Flashcard & Kho Từ</button>
+      <button class="tab-btn" onclick="switchTab('tab-dialogue', this)">🎧 Luyện Nghe & Nói</button>
+      <button class="tab-btn" onclick="switchTab('tab-grammar', this)">📐 Ngữ Pháp Cốt Lõi</button>
+      <button class="tab-btn" onclick="switchTab('tab-game', this)">🎮 Trò Chơi Ôn Tập</button>
+    </nav>
+
+    <!-- TAB 1: FLASHCARD & KHO TỪ -->
+    <section id="tab-vocab" class="section active">
+      <div class="card">
+        <div class="card-title">
+          <span>🃏 Thẻ Ghi Nhớ Flashcard (<span id="fcCounter">1 / 1</span>)</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-ghost" onclick="prevCard()">← Trước</button>
+            <button class="btn btn-primary" onclick="speakCurrentCard()">🔊 Nghe từ</button>
+            <button class="btn btn-soft" onclick="speakCurrentExample()">🔉 Ví dụ</button>
+            <button class="btn btn-ghost" onclick="nextCard()">Tiếp →</button>
+          </div>
+        </div>
+
+        <div class="flashcard-wrap" onclick="flipCard()">
+          <div class="flashcard" id="flashcardBox">
+            <span class="fc-badge" id="fcLevel">HSK 1</span>
+            <span class="fc-status" id="fcStatus">Chưa thuộc</span>
+            <div class="fc-hanzi hanzi" id="fcHanzi">你好</div>
+            <div id="fcBack" class="hidden-side">
+              <div class="fc-pinyin" id="fcPinyin">nǐ hǎo</div>
+              <div class="fc-meaning" id="fcMeaning">Xin chào</div>
+              <div class="fc-example" id="fcExample">你好！很高兴认识你。 (Xin chào! Rất vui được làm quen với bạn.)</div>
+            </div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:14px;">(Chạm vào thẻ để lật xem Pinyin & Nghĩa)</p>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="flipCard()">🔄 Lật thẻ</button>
+          <button class="btn btn-secondary" onclick="toggleLearnedCurrent()">✓ Đánh dấu đã thuộc (+10đ)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📚 Kho Từ Vựng (<span id="vocabCountLabel">0 từ</span>)</span>
+          <input type="text" id="searchInput" placeholder="Tìm Hán tự, Pinyin, nghĩa..." oninput="resetAndRenderVocab()">
+        </div>
+
+        <div class="chips" id="levelChips">
+          <button class="chip active" data-level="ALL" onclick="selectLevel('ALL', this)">Tất cả HSK</button>
+          <button class="chip" data-level="HSK 1" onclick="selectLevel('HSK 1', this)">HSK 1</button>
+          <button class="chip" data-level="HSK 2" onclick="selectLevel('HSK 2', this)">HSK 2</button>
+          <button class="chip" data-level="HSK 3" onclick="selectLevel('HSK 3', this)">HSK 3</button>
+          <button class="chip" data-level="HSK 4" onclick="selectLevel('HSK 4', this)">HSK 4</button>
+          <button class="chip" data-level="HSK 5" onclick="selectLevel('HSK 5', this)">HSK 5</button>
+        </div>
+
+        <!-- Thêm từ mới nhanh -->
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px; margin-bottom:14px; background:#f8fafc; padding:12px; border-radius:14px;">
+          <input type="text" id="newHanzi" placeholder="Chữ Hán (vd: 加油)">
+          <input type="text" id="newPinyin" placeholder="Pinyin (vd: jiā yóu)">
+          <input type="text" id="newMeaning" placeholder="Nghĩa tiếng Việt">
+          <select id="newLevel">
+            <option value="HSK 1">HSK 1</option>
+            <option value="HSK 2">HSK 2</option>
+            <option value="HSK 3">HSK 3</option>
+            <option value="HSK 4">HSK 4</option>
+            <option value="HSK 5">HSK 5</option>
+          </select>
+          <button class="btn btn-primary" onclick="addCustomWord()">➕ Thêm từ</button>
+        </div>
+
+        <div class="vocab-grid" id="vocabGrid"></div>
+        <div style="text-align:center; margin-top:16px;">
+          <button class="btn btn-ghost" id="loadMoreBtn" onclick="loadMoreVocab()">⬇️ Xem thêm từ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LUYỆN NGHE & NÓI -->
+    <section id="tab-dialogue" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>🎧 Phòng Luyện Nghe Thuần Trung</span>
+          <select id="dialogueSelect" onchange="renderDialogue()"></select>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-primary" onclick="playFullDialogue()">▶️ Nghe cả hội thoại</button>
+          <button class="btn btn-danger" onclick="stopAudio()">⏹️ Dừng</button>
+          <button class="btn btn-ghost" onclick="toggleBlurDialogue()">👁️ Ẩn/Hiện chữ để luyện nghe</button>
+          <button class="btn btn-secondary" onclick="completeDialogue()">✓ Hoàn thành bài (+25đ)</button>
+        </div>
+
+        <div id="dialogueContainer" class="dialogue-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🎙️ Luyện Phản Xạ Nói & Chấm Điểm</span></div>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
+          Chọn câu muốn luyện tập, bấm <b>Nghe mẫu</b> rồi bấm <b>Nói tiếng Trung</b> (hoặc gõ câu trả lời) để kiểm tra độ chính xác.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <select id="practiceLineSelect"></select>
+          <button class="btn btn-soft" onclick="playPracticeTarget()">🔊 Nghe câu mẫu</button>
+          <button class="btn btn-primary" onclick="startSpeechRecognition()">🎤 Bấm nói tiếng Trung</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="spokenInput" style="flex:1; min-width:200px;" placeholder="Kết quả giọng nói hoặc gõ chữ Hán vào đây...">
+          <button class="btn btn-secondary" onclick="gradeSpeech()">Chấm độ khớp</button>
+        </div>
+        <div id="speechResult" style="margin-top:10px; font-weight:700; font-size:0.9rem;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NGỮ PHÁP -->
+    <section id="tab-grammar" class="section">
+      <div class="card">
+        <div class="card-title"><span>📐 Quy Tắc Vàng & Cấu Trúc HSK 1–5</span></div>
+        <div style="background:var(--accent-soft); border-left:4px solid var(--accent); padding:12px 14px; border-radius:12px; margin-bottom:14px; font-size:0.9rem;">
+          <strong>Quy tắc cốt lõi:</strong> Thành phần chính (hành động/trọng tâm) luôn đứng sau; thời gian, địa điểm, cách thức và định ngữ bổ nghĩa luôn xếp phía trước.
+        </div>
+        <div id="grammarList" style="display:grid; gap:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRÒ CHƠI -->
+    <section id="tab-game" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>⏱️ Ghép Nối Hán Tự – Nghĩa Việt</span>
+          <div>
+            <span style="font-weight:800; color:var(--primary); margin-right:10px;">Điểm ván: <span id="gameScore">0</span></span>
+            <button class="btn btn-primary" onclick="initMatchGame()">🔄 Ván mới</button>
+          </div>
+        </div>
+        <div id="matchGrid" class="match-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 1. DỮ LIỆU TỪ VỰNG CHUẨN (KHÔNG BAO GIỜ RỖNG 0/0)
+    const DEFAULT_VOCAB = [
+      { id: 1, level: "HSK 1", hanzi: "你好", pinyin: "nǐ hǎo", meaning: "Xin chào", example: "你好！很高兴认识你。", exampleVi: "Xin chào! Rất vui được làm quen với bạn." },
+      { id: 2, level: "HSK 1", hanzi: "谢谢", pinyin: "xiè xie", meaning: "Cảm ơn", example: "谢谢你的帮助。", exampleVi: "Cảm ơn sự giúp đỡ của bạn." },
+      { id: 3, level: "HSK 1", hanzi: "学习", pinyin: "xué xí", meaning: "Học tập", example: "我每天都学习汉语。", exampleVi: "Tôi ngày nào cũng học tiếng Trung." },
+      { id: 4, level: "HSK 1", hanzi: "喜欢", pinyin: "xǐ huan", meaning: "Thích", example: "我很喜欢喝中国茶。", exampleVi: "Tôi rất thích uống trà Trung Quốc." },
+      { id: 5, level: "HSK 1", hanzi: "朋友", pinyin: "péng you", meaning: "Bạn bè", example: "他是我的好朋友。", exampleVi: "Anh ấy là bạn tốt của tôi." },
+      { id: 6, level: "HSK 2", hanzi: "准备", pinyin: "zhǔn bèi", meaning: "Chuẩn bị", example: "我正在准备明天的考试。", exampleVi: "Tôi đang chuẩn bị cho kỳ thi ngày mai." },
+      { id: 7, level: "HSK 2", hanzi: "希望", pinyin: "xī wàng", meaning: "Hy vọng", example: "我希望今年能去北京旅游。", exampleVi: "Tôi hy vọng năm nay có thể đi Bắc Kinh du lịch." },
+      { id: 8, level: "HSK 2", hanzi: "开始", pinyin: "kāi shǐ", meaning: "Bắt đầu", example: "电影已经开始了。", exampleVi: "Bộ phim đã bắt đầu rồi." },
+      { id: 9, level: "HSK 3", hanzi: "习惯", pinyin: "xí guàn", meaning: "Thói quen / Quen", example: "我已经习惯这里的生活了。", exampleVi: "Tôi đã quen với cuộc sống ở đây rồi." },
+      { id: 10, level: "HSK 3", hanzi: "努力", pinyin: "nǔ lì", meaning: "Nỗ lực, cố gắng", example: "只要努力，就一定会成功。", exampleVi: "Chỉ cần nỗ lực thì nhất định sẽ thành công." },
+      { id: 11, level: "HSK 4", hanzi: "坚持", pinyin: "jiān chí", meaning: "Kiên trì", example: "学外语最重要的是每天坚持。", exampleVi: "Học ngoại ngữ quan trọng nhất là kiên trì mỗi ngày." },
+      { id: 12, level: "HSK 4", hanzi: "提高", pinyin: "tí gāo", meaning: "Nâng cao, cải thiện", example: "多听多说能快速提高口语水平。", exampleVi: "Nghe nhiều nói nhiều giúp nâng cao trình độ khẩu ngữ nhanh chóng." },
+      { id: 13, level: "HSK 5", hanzi: "效率", pinyin: "xiào lǜ", meaning: "Hiệu suất, hiệu quả", example: "用对方法可以大大提高学习效率。", exampleVi: "Dùng đúng phương pháp có thể nâng cao hiệu quả học tập." },
+      { id: 14, level: "HSK 5", hanzi: "地道", pinyin: "dì dao", meaning: "Thuần bản xứ, chuẩn vị", example: "他的汉语说得非常地道。", exampleVi: "Anh ấy nói tiếng Trung vô cùng chuẩn bản xứ." }
+    ];
+
+    // 2. HỘI THOẠI THUẦN TRUNG 100% (ĐÃ LOẠI BỎ TIẾNG VIỆT LẪN TRONG CÂU THOẠI ĐỂ ĐỌC MƯỢT)
+    const DIALOGUES = [
+      {
+        id: "d1",
+        title: "Bài 1 (HSK 1): Chào hỏi & Làm quen tự nhiên",
+        lines: [
+          { role: "A", zh: "你好！很高兴认识你，请问你叫什么名字？", py: "Nǐ hǎo! Hěn gāoxìng rènshi nǐ, qǐngwèn nǐ jiào shénme míngzi?", vi: "Xin chào! Rất vui được làm quen với bạn, xin hỏi bạn tên là gì?" },
+          { role: "B", zh: "你好！我叫明英，我是越南人。你呢？", py: "Nǐ hǎo! Wǒ jiào Míngyīng, wǒ shì Yuènán rén. Nǐ ne?", vi: "Xin chào! Mình tên là Minh Anh, mình là người Việt Nam. Còn bạn?" },
+          { role: "A", zh: "我叫王林，来自北京。你的汉语说得真好！", py: "Wǒ jiào Wáng Lín, láizì Běijīng. Nǐ de Hànyǔ shuō de zhēn hǎo!", vi: "Mình tên Vương Lâm, đến từ Bắc Kinh. Tiếng Trung của bạn nói hay thật đấy!" },
+          { role: "B", zh: "谢谢夸奖，我还在努力练习口语呢。", py: "Xièxie kuājiǎng, wǒ hái zài nǔlì liànxí kǒuyǔ ne.", vi: "Cảm ơn lời khen của bạn, mình vẫn đang cố gắng luyện khẩu ngữ đây." },
+          { role: "A", zh: "以后我们可以经常用汉语聊天，互相帮助。", py: "Yǐhòu wǒmen kěyǐ jīngcháng yòng Hànyǔ liáotiān, hùxiāng bāngzhù.", vi: "Sau này chúng ta có thể thường xuyên trò chuyện bằng tiếng Trung, giúp đỡ lẫn nhau." }
+        ]
+      },
+      {
+        id: "d2",
+        title: "Bài 2 (HSK 2): Phương pháp luyện nghe tiếng Trung",
+        lines: [
+          { role: "A", zh: "你最近每天都听汉语录音吗？", py: "Nǐ zuìjìn měitiān dōu tīng Hànyǔ lùyīn ma?", vi: "Gần đây ngày nào bạn cũng nghe file ghi âm tiếng Trung à?" },
+          { role: "B", zh: "是的，我每天听二十分钟左右，先不看字幕。", py: "Shì de, wǒ měitiān tīng èrshí fēnzhōng zuǒyòu, xiān bù kàn zìmù.", vi: "Đúng vậy, mỗi ngày mình nghe khoảng 20 phút, trước tiên không nhìn phụ đề." },
+          { role: "A", zh: "这个方法真不错！听不懂的地方怎么办？", py: "Zhège fāngfǎ zhēn búcuò! Tīng bù dǒng de dìfang zěnme bàn?", vi: "Cách này hay thật! Chỗ nào nghe không hiểu thì làm sao?" },
+          { role: "B", zh: "我会把速度调慢一点，多听几遍就能明白了。", py: "Wǒ huì bǎ sùdù tiáo màn yìdiǎn, duō tīng jǐ biàn jiù néng míngbai le.", vi: "Mình sẽ chỉnh tốc độ chậm lại một chút, nghe thêm vài lần là hiểu ngay." }
+        ]
+      },
+      {
+        id: "d3",
+        title: "Bài 3 (HSK 3): Đặt đồ uống & Trò chuyện ở quán cà phê",
+        lines: [
+          { role: "A", zh: "欢迎光临！请问两位想喝点什么？", py: "Huānyíng guānglín! Qǐngwèn liǎng wèi xiǎng hē diǎn shénme?", vi: "Chào mừng quý khách! Xin hỏi hai vị muốn uống chút gì ạ?" },
+          { role: "B", zh: "我要一杯冰美式咖啡，少放糖，谢谢。", py: "Wǒ yào yì bēi bīng Měishì kāfēi, shǎo fàng táng, xièxie.", vi: "Cho tôi một ly Americano đá, ít đường, cảm ơn." },
+          { role: "A", zh: "好的，请稍等，咖啡马上为您送到桌上。", py: "Hǎo de, qǐng shāoděng, kāfēi mǎshàng wèi nín sòng dào zhuō shang.", vi: "Vâng ạ, xin vui lòng đợi một chút, cà phê sẽ được mang ra bàn ngay." }
+        ]
+      }
+    ];
+
+    const GRAMMAR_DATA = [
+      { title: "1. Trật tự thời gian & địa điểm (HSK 1-2)", formula: "Chủ ngữ + Thời gian + Địa điểm + Động từ + Tân ngữ", ex: "我每天在图书馆学习汉语。(Tôi mỗi ngày học tiếng Trung ở thư viện.)" },
+      { title: "2. Bổ ngữ trạng thái với 得 (HSK 2-3)", formula: "Động từ + 得 + Tính từ / Cụm miêu tả", ex: "她说汉语说得非常流利。(Cô ấy nói tiếng Trung rất lưu loát.)" },
+      { title: "3. Câu chữ 把 nhấn mạnh xử lý (HSK 3-4)", formula: "Chủ ngữ + 把 + Tân ngữ + Động từ + Thành phần khác", ex: "请把声音调大一点。(Làm ơn chỉnh âm thanh lớn lên một chút.)" },
+      { title: "4. Cấu trúc 只要……就…… (HSK 4-5)", formula: "只要 + Điều kiện, 就 + Kết quả", ex: "只要每天坚持练习，口语就会越来越好。(Chỉ cần kiên trì luyện mỗi ngày, khẩu ngữ sẽ ngày càng tốt.)" }
+    ];
+
+    // 3. QUẢN LÝ TRẠNG THÁI AN TOÀN
+    let state = {
+      vocab: [...DEFAULT_VOCAB],
+      learnedIds: [],
+      points: 0,
+      completedDialogues: [],
+      filterLevel: "ALL",
+      visibleLimit: 12,
+      cardIndex: 0,
+      isFlipped: false
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("cn_studio_v6"));
+        if (saved && Array.isArray(saved.vocab) && saved.vocab.length > 0) {
+          state = { ...state, ...saved };
+        }
+      } catch (e) { console.warn("Khởi tạo dữ liệu mới"); }
+    }
+
+    function saveState() {
+      localStorage.setItem("cn_studio_v6", JSON.stringify(state));
+      updateStats();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, 2400);
+    }
+
+    // 4. BỘ ĐỌC ÂM THANH THUẦN TRUNG CHẤT LƯỢNG CAO (LỌC SẠCH KÝ TỰ LẠ)
+    let zhVoices = [];
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      zhVoices = all.filter(v => v.lang.toLowerCase().includes("zh") || v.lang.toLowerCase().includes("cmn"));
+      
+      // Ưu tiên giọng tự nhiên nhất trên iOS / Windows / Android / Chrome
+      const preferred = ["tingting", "xiaoxiao", "yunxi", "meijia", "google", "natural", "premium"];
+      zhVoices.sort((a, b) => {
+        const aScore = preferred.findIndex(k => a.name.toLowerCase().includes(k));
+        const bScore = preferred.findIndex(k => b.name.toLowerCase().includes(k));
+        return (aScore === -1 ? 99 : aScore) - (bScore === -1 ? 99 : bScore);
+      });
+
+      const select = document.getElementById("voiceSelect");
+      select.innerHTML = "";
+      if (zhVoices.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Mặc định tiếng Trung (zh-CN)";
+        select.appendChild(opt);
+      } else {
+        zhVoices.forEach((v, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = `${v.name.replace(/Microsoft|Apple|Google/g, "").trim()} (${v.lang})`;
+          select.appendChild(opt);
+        });
+      }
+    }
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    // Làm sạch chuỗi: chỉ giữ chữ Hán và dấu câu tiếng Trung chuẩn để không bao giờ đọc lẫn tiếng Việt
+    function sanitizeChineseText(text) {
+      return text.replace(/[^\u4e00-\u9fa5，。！？、；：“”‘’（）0-9]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    let playQueueCancelled = false;
+    function stopAudio() {
+      playQueueCancelled = true;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.querySelectorAll(".bubble").forEach(b => b.classList.remove("speaking"));
+    }
+
+    function speakChinese(rawText, onEndCallback) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt chưa hỗ trợ đọc giọng nói.");
+        return;
+      }
+      const clean = sanitizeChineseText(rawText);
+      if (!clean) return;
+
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "zh-CN";
+      utter.rate = parseFloat(document.getElementById("rateSelect").value) || 0.88;
+      utter.pitch = 1.02;
+
+      const idx = document.getElementById("voiceSelect").value;
+      if (idx !== "" && zhVoices[idx]) {
+        utter.voice = zhVoices[idx];
+      }
+
+      utter.onend = () => { if (onEndCallback) onEndCallback(); };
+      utter.onerror = () => { if (onEndCallback) onEndCallback(); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    // 5. KHO TỪ VỰNG & FLASHCARD ĐỒNG BỘ
+    function getFilteredVocab() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      return state.vocab.filter(item => {
+        const matchLevel = state.filterLevel === "ALL" || item.level === state.filterLevel;
+        const matchQuery = !q || item.hanzi.includes(q) || item.pinyin.toLowerCase().includes(q) || item.meaning.toLowerCase().includes(q);
+        return matchLevel && matchQuery;
+      });
+    }
+
+    function selectLevel(level, btn) {
+      state.filterLevel = level;
+      state.visibleLimit = 12;
+      state.cardIndex = 0;
+      state.isFlipped = false;
+      document.querySelectorAll("#levelChips .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderAllVocabViews();
+    }
+
+    function resetAndRenderVocab() {
+      state.visibleLimit = 12;
+      state.cardIndex = 0;
+      renderAllVocabViews();
+    }
+
+    function loadMoreVocab() {
+      state.visibleLimit += 12;
+      renderVocabGrid();
+    }
+
+    function renderAllVocabViews() {
+      renderFlashcard();
+      renderVocabGrid();
+      updateStats();
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredVocab();
+      const total = list.length;
+      if (total === 0) {
+        document.getElementById("fcCounter").textContent = "0 / 0";
+        document.getElementById("fcHanzi").textContent = "Trống";
+        return;
+      }
+      if (state.cardIndex >= total) state.cardIndex = 0;
+      const item = list[state.cardIndex];
+
+      document.getElementById("fcCounter").textContent = `${state.cardIndex + 1} / ${total}`;
+      document.getElementById("fcLevel").textContent = item.level;
+      document.getElementById("fcHanzi").textContent = item.hanzi;
+      document.getElementById("fcPinyin").textContent = item.pinyin;
+      document.getElementById("fcMeaning").textContent = item.meaning;
+      document.getElementById("fcExample").textContent = `${item.example} (${item.exampleVi || ""})`;
+
+      const isLearned = state.learnedIds.includes(item.id);
+      document.getElementById("fcStatus").textContent = isLearned ? "✓ Đã thuộc" : "Chưa thuộc";
+      document.getElementById("fcBack").classList.toggle("hidden-side", !state.isFlipped);
+    }
+
+    function flipCard() {
+      state.isFlipped = !state.isFlipped;
+      renderFlashcard();
+    }
+
+    function nextCard() {
+      const list = getFilteredVocab();
+      if (!list.length) return;
+      state.cardIndex = (state.cardIndex + 1) % list.length;
+      state.isFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      const list = getFilteredVocab();
+      if (!list.length) return;
+      state.cardIndex = (state.cardIndex - 1 + list.length) % list.length;
+      state.isFlipped = false;
+      renderFlashcard();
+    }
+
+    function speakCurrentCard() {
+      const list = getFilteredVocab();
+      if (list[state.cardIndex]) speakChinese(list[state.cardIndex].hanzi);
+    }
+
+    function speakCurrentExample() {
+      const list = getFilteredVocab();
+      if (list[state.cardIndex]) speakChinese(list[state.cardIndex].example);
+    }
+
+    function toggleLearnedCurrent() {
+      const list = getFilteredVocab();
+      const item = list[state.cardIndex];
+      if (!item) return;
+      toggleLearnedById(item.id);
+    }
+
+    function toggleLearnedById(id) {
+      const idx = state.learnedIds.indexOf(id);
+      if (idx === -1) {
+        state.learnedIds.push(id);
+        state.points += 10;
+        showToast("🎉 Tuyệt vời! +10 điểm tích lũy");
+      } else {
+        state.learnedIds.splice(idx, 1);
+      }
+      saveState();
+      renderAllVocabViews();
+    }
+
+    function renderVocabGrid() {
+      const list = getFilteredVocab();
+      const shown = list.slice(0, state.visibleLimit);
+      document.getElementById("vocabCountLabel").textContent = `Hiển thị ${shown.length} / ${list.length} từ`;
+
+      const grid = document.getElementById("vocabGrid");
+      grid.innerHTML = shown.map((item, idx) => {
+        const learned = state.learnedIds.includes(item.id);
+        return `
+          <div class="vocab-item ${learned ? "learned" : ""}">
+            <div class="vocab-head">
+              <div>
+                <div class="vocab-hanzi hanzi">${item.hanzi}</div>
+                <div class="vocab-pinyin">${item.pinyin}</div>
+              </div>
+              <span style="font-size:0.72rem; font-weight:800; background:#f1f5f9; padding:3px 8px; border-radius:8px;">${item.level}</span>
+            </div>
+            <div class="vocab-meaning">${item.meaning}</div>
+            <div style="display:flex; gap:6px; margin-top:4px;">
+              <button class="btn btn-soft" style="padding:6px 10px;" onclick="speakChinese('${item.hanzi}')">🔊 Nghe</button>
+              <button class="btn ${learned ? "btn-secondary" : "btn-ghost"}" style="padding:6px 10px;" onclick="toggleLearnedById(${item.id})">
+                ${learned ? "✓ Đã thuộc" : "Đánh dấu thuộc"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("loadMoreBtn").style.display = shown.length < list.length ? "inline-flex" : "none";
+    }
+
+    function addCustomWord() {
+      const hanzi = document.getElementById("newHanzi").value.trim();
+      const pinyin = document.getElementById("newPinyin").value.trim();
+      const meaning = document.getElementById("newMeaning").value.trim();
+      const level = document.getElementById("newLevel").value;
+      if (!hanzi || !meaning) {
+        showToast("Vui lòng nhập ít nhất Chữ Hán và Nghĩa tiếng Việt!");
+        return;
+      }
+      state.vocab.unshift({
+        id: Date.now(),
+        level, hanzi,
+        pinyin: pinyin || "—",
+        meaning,
+        example: hanzi,
+        exampleVi: meaning
+      });
+      document.getElementById("newHanzi").value = "";
+      document.getElementById("newPinyin").value = "";
+      document.getElementById("newMeaning").value = "";
+      saveState();
+      renderAllVocabViews();
+      showToast("✅ Đã thêm từ mới vào kho!");
+    }
+
+    // 6. HỘI THOẠI & LUYỆN NÓI
+    function initDialogueSelect() {
+      const sel = document.getElementById("dialogueSelect");
+      sel.innerHTML = DIALOGUES.map((d, i) => `<option value="${i}">${d.title}</option>`).join("");
+      renderDialogue();
+    }
+
+    function renderDialogue() {
+      stopAudio();
+      const dIdx = parseInt(document.getElementById("dialogueSelect").value) || 0;
+      const dialogue = DIALOGUES[dIdx];
+      const container = document.getElementById("dialogueContainer");
+      const practiceSel = document.getElementById("practiceLineSelect");
+
+      container.innerHTML = dialogue.lines.map((line, i) => `
+        <div class="bubble ${line.role === "A" ? "role-a" : "role-b"}" id="line-bubble-${i}">
+          <div class="bubble-top">
+            <span>Nhân vật ${line.role} • Câu ${i + 1}/${dialogue.lines.length}</span>
+            <button class="btn btn-soft" style="padding:5px 10px;" onclick="playSingleLine(${i})">🔊 Nghe câu ${i + 1}</button>
+          </div>
+          <div class="bubble-zh hanzi">${line.zh}</div>
+          <div class="bubble-py">${line.py}</div>
+          <div class="bubble-vi">${line.vi}</div>
+        </div>
+      `).join("");
+
+      practiceSel.innerHTML = dialogue.lines.map((l, i) => `<option value="${i}">Câu ${i + 1}: ${l.zh}</option>`).join("");
+    }
+
+    function playSingleLine(idx) {
+      stopAudio();
+      const dIdx = parseInt(document.getElementById("dialogueSelect").value) || 0;
+      const line = DIALOGUES[dIdx].lines[idx];
+      const el = document.getElementById(`line-bubble-${idx}`);
+      if (el) el.classList.add("speaking");
+      speakChinese(line.zh, () => {
+        if (el) el.classList.remove("speaking");
+      });
+    }
+
+    function playFullDialogue() {
+      stopAudio();
+      playQueueCancelled = false;
+      const dIdx = parseInt(document.getElementById("dialogueSelect").value) || 0;
+      const lines = DIALOGUES[dIdx].lines;
+
+      function playStep(i) {
+        if (playQueueCancelled || i >= lines.length) return;
+        document.querySelectorAll(".bubble").forEach(b => b.classList.remove("speaking"));
+        const el = document.getElementById(`line-bubble-${i}`);
+        if (el) {
+          el.classList.add("speaking");
+          el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        speakChinese(lines[i].zh, () => {
+          if (el) el.classList.remove("speaking");
+          setTimeout(() => playStep(i + 1), 450);
+        });
+      }
+      playStep(0);
+    }
+
+    function toggleBlurDialogue() {
+      document.getElementById("dialogueContainer").classList.toggle("hide-text");
+    }
+
+    function completeDialogue() {
+      const dIdx = parseInt(document.getElementById("dialogueSelect").value) || 0;
+      const id = DIALOGUES[dIdx].id;
+      if (!state.completedDialogues.includes(id)) {
+        state.completedDialogues.push(id);
+        state.points += 25;
+        saveState();
+        showToast("🎉 Hoàn thành hội thoại! +25 điểm");
+      } else {
+        showToast("Bạn đã hoàn thành bài này rồi!");
+      }
+    }
+
+    function playPracticeTarget() {
+      const dIdx = parseInt(document.getElementById("dialogueSelect").value) || 0;
+      const lIdx = parseInt(document.getElementById("practiceLineSelect").value) || 0;
+      speakChinese(DIALOGUES[dIdx].lines[lIdx].zh);
+    }
+
+    function startSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast("Trình duyệt này chưa hỗ trợ micro, bạn có thể gõ câu trả lời để chấm điểm.");
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "zh-CN";
+      rec.interimResults = false;
+      showToast("🎙️ Đang nghe tiếng Trung của bạn...");
+      rec.onresult = (e) => {
+        document.getElementById("spokenInput").value = e.results[0][0].transcript;
+        gradeSpeech();
+      };
+      rec.onerror = () => showToast("Không nhận được giọng nói, hãy thử lại gần micro hơn.");
+      rec.start();
+    }
+
+    function gradeSpeech() {
+      const dIdx = parseInt(document.getElementById("dialogueSelect").value) || 0;
+      const lIdx = parseInt(document.getElementById("practiceLineSelect").value) || 0;
+      const target = sanitizeChineseText(DIALOGUES[dIdx].lines[lIdx].zh).replace(/[，。！？、]/g, "");
+      const input = sanitizeChineseText(document.getElementById("spokenInput").value).replace(/[，。！？、]/g, "");
+
+      if (!input) {
+        showToast("Hãy nói hoặc nhập câu tiếng Trung trước khi chấm!");
+        return;
+      }
+      let match = 0;
+      for (const ch of target) {
+        if (input.includes(ch)) match++;
+      }
+      const pct = Math.round((match / Math.max(target.length, 1)) * 100);
+      const resEl = document.getElementById("speechResult");
+      resEl.style.color = pct >= 75 ? "var(--secondary)" : "var(--primary)";
+      resEl.textContent = `Độ khớp: ${pct}% — ${pct >= 75 ? "Phát âm rất chuẩn! (+15đ)" : "Cố lên, nghe lại mẫu và thử lần nữa nhé!"}`;
+      if (pct >= 75) {
+        state.points += 15;
+        saveState();
+      }
+    }
+
+    // 7. NGỮ PHÁP & TRÒ CHƠI
+    function renderGrammar() {
+      document.getElementById("grammarList").innerHTML = GRAMMAR_DATA.map(g => `
+        <div style="border:1px solid var(--border); border-radius:14px; padding:14px; background:#fff;">
+          <div style="font-weight:800; color:var(--text); margin-bottom:4px;">${g.title}</div>
+          <div style="font-size:0.85rem; color:var(--primary); font-weight:700; margin-bottom:6px;">Cấu trúc: ${g.formula}</div>
+          <div style="font-size:0.88rem; color:#334155;">Ví dụ: <span class="hanzi">${g.ex}</span></div>
+        </div>
+      `).join("");
+    }
+
+    let selectedMatch = null;
+    let gameScore = 0;
+    function initMatchGame() {
+      selectedMatch = null;
+      const pool = [...state.vocab].sort(() => Math.random() - 0.5).slice(0, 4);
+      let cards = [];
+      pool.forEach(w => {
+        cards.push({ id: w.id, text: w.hanzi, type: "zh" });
+        cards.push({ id: w.id, text: w.meaning, type: "vi" });
+      });
+      cards.sort(() => Math.random() - 0.5);
+
+      const grid = document.getElementById("matchGrid");
+      grid.innerHTML = cards.map((c, idx) => `
+        <div class="match-card ${c.type === "zh" ? "hanzi" : ""}" data-id="${c.id}" data-type="${c.type}" onclick="handleMatchClick(this)">
+          ${c.text}
+        </div>
+      `).join("");
+    }
+
+    function handleMatchClick(el) {
+      if (el.classList.contains("matched")) return;
+      if (!selectedMatch) {
+        selectedMatch = el;
+        el.classList.add("selected");
+        return;
+      }
+      if (selectedMatch === el) {
+        el.classList.remove("selected");
+        selectedMatch = null;
+        return;
+      }
+      const isPair = selectedMatch.dataset.id === el.dataset.id && selectedMatch.dataset.type !== el.dataset.type;
+      if (isPair) {
+        selectedMatch.classList.remove("selected");
+        selectedMatch.classList.add("matched");
+        el.classList.add("matched");
+        gameScore += 15;
+        state.points += 15;
+        document.getElementById("gameScore").textContent = gameScore;
+        saveState();
+        speakChinese(selectedMatch.dataset.type === "zh" ? selectedMatch.textContent : el.textContent);
+      } else {
+        selectedMatch.classList.remove("selected");
+        showToast("Chưa khớp rồi, thử cặp khác nhé!");
+      }
+      selectedMatch = null;
+    }
+
+    // 8. CHUYỂN TAB, THỐNG KÊ & XUẤT/NHẬP JSON AN TOÀN
+    function switchTab(id, btn) {
+      stopAudio();
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function updateStats() {
+      document.getElementById("statLearned").textContent = `${state.learnedIds.length} / ${state.vocab.length}`;
+      document.getElementById("statPoints").textContent = state.points;
+      document.getElementById("statDialogues").textContent = `${state.completedDialogues.length} / ${DIALOGUES.length}`;
+    }
+
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tien-do-tieng-trung.json";
+      a.click();
+    }
+
+    function importProgress(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.vocab)) throw new Error("Sai định dạng");
+          state = { ...state, ...data };
+          saveState();
+          renderAllVocabViews();
+          showToast("✅ Nhập dữ liệu thành công!");
+        } catch {
+          showToast("❌ File JSON không hợp lệ!");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // KHỞI CHẠY ỨNG DỤNG
+    loadState();
+    renderAllVocabViews();
+    initDialogueSelect();
+    renderGrammar();
+    initMatchGame();
+  </script>
+</body>
+</html>
